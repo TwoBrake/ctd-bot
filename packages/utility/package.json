@@ -2,7 +2,8 @@
   "name": "@bot/utility",
   "type": "module",
   "dependencies": {
-    "@t3-oss/env-core": "^0.13.11"
+    "@t3-oss/env-core": "^0.13.11",
+    "@relatiohq/opencloud": "^1.10.2"
   },
   "exports": {
     ".": {

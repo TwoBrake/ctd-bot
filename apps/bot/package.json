@@ -4,10 +4,12 @@
   "main": "src/index.ts",
   "dependencies": {
     "@bot/utility": "workspace:*",
-    "discord.js": "^14.17.3",
     "@sapphire/decorators": "^6.1.1",
     "@sapphire/discord.js-utilities": "7.3.2",
     "@sapphire/framework": "^5.3.2",
-    "@sapphire/utilities": "^3.18.1"
+    "@sapphire/utilities": "^3.18.1",
+    "croner": "^10.0.1",
+    "discord.js": "^14.17.3",
+    "ky": "^2.0.0"
   }
 }

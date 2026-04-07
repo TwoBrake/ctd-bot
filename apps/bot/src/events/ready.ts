@@ -1,8 +1,17 @@
 // Resources
 import { Events, Listener } from "@sapphire/framework";
-import { ActivityType } from "discord.js";
+import {
+  ActivityType,
+  ComponentType,
+  ContainerBuilder,
+  MessageFlags,
+  SeparatorSpacingSize,
+  TextChannel
+} from "discord.js";
 import consola from "consola";
 import { ApplyOptions } from "@sapphire/decorators";
+import { Cron } from "croner";
+import { fetchBanner, watermark } from "@/lib/utility";
 
 /* The logic for handling the bot's startup sequence. */
 @ApplyOptions<Listener.Options>({
@@ -19,6 +28,52 @@ export class ClientReady extends Listener<typeof Events.ClientReady> {
     this.container.client.user?.setActivity({
       type: ActivityType.Custom,
       name: "200 Roentgen?"
+    });
+
+    /* Start cron job to refresh banner every hour. (temp 15 seconds) */
+    new Cron("*/15 * * * * *", async () => {
+      const banner = await fetchBanner();
+      if (banner === null) return;
+
+      const container = new ContainerBuilder({
+        accent_color: 0x4287f5,
+        components: [
+          {
+            type: ComponentType.TextDisplay,
+            content: "## ⭐ Hourly Banner"
+          },
+          {
+            type: ComponentType.Separator,
+            spacing: SeparatorSpacingSize.Small
+          },
+          {
+            type: ComponentType.TextDisplay,
+            content:
+              "The banner has been refreshed in the game; below is a list of the updated information."
+          },
+          {
+            type: ComponentType.TextDisplay,
+            content: "### `SKINS`"
+          },
+          {
+            type: ComponentType.TextDisplay,
+            content: banner.skins
+              .map(skin => `**${skin.Unit}** — ${"`"}${skin.Skin}${"`"}`)
+              .join("\n")
+          },
+          watermark()
+        ]
+      });
+
+      const channel = this.container.client.channels.cache.get(
+        "1489889642781212684"
+      ) as TextChannel;
+      channel.send({
+        components: [container],
+        flags: [MessageFlags.IsComponentsV2]
+      });
+
+      console.log(banner);
     });
 
     /* Inform console of connected bot account. */

@@ -11,6 +11,9 @@ export const env = createEnv({
   server: {
     /* Discord Application */
     BOT_TOKEN: z.string(),
+    /* Roblox Application */
+    ROBLOX_API_KEY: z.string(),
+    ROBLOX_UNIVERSE_ID: z.coerce.number(),
     /* Internal Options */
     DEVELOPMENT_GUILDS: z.string().regex(/^\d+(,\d+)*$/, { error: "Invalid list format." }),
     BOT_OWNERS: z.string(),
