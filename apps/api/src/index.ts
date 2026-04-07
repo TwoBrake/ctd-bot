@@ -17,12 +17,15 @@ app.get("/", ctx => ctx.text("hi"));
 app.route("/test", test);
 
 /* Start HTTP server. */
-serve({
-  fetch: app.fetch,
-  port: env.API_PORT
-}, data => {
-    consola.success(`API server successfully started at http://localhost:${data.port}.`)
-});
+serve(
+  {
+    fetch: app.fetch,
+    port: env.API_PORT
+  },
+  data => {
+    consola.success(`API server successfully started at http://localhost:${data.port}.`);
+  }
+);
 
 /* Do Final Exports */
 export { app };

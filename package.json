@@ -15,7 +15,8 @@
     "bot:dev": "cd apps/bot && bun --watch src/index.ts",
     "api:dev": "cd apps/api && bun --watch src/index.ts",
     "lint": "bunx eslint . --fix",
-    "format": "prettier --write ."
+    "format": "prettier --write .",
+    "prepare": "husky"
   },
   "prettier": {
     "semi": true,
