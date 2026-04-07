@@ -16,6 +16,8 @@ export const env = createEnv({
     BOT_OWNERS: z.string(),
     NODE_ENV: z.enum(["production", "development"]),
     /* Bot Settings */
+    NEW_MEMBER_WELCOME_ENABLED: z.coerce.boolean(),
+    NEW_MEMBER_WELCOME_MESSAGE: z.string(),
     SUPPORT_URL: z.url(),
     /* API Settings */
     API_PORT: z.coerce.number()
