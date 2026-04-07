@@ -1,0 +1,54 @@
+{
+  "name": "@bot/monorepo",
+  "version": "2.0.0",
+  "type": "module",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "author": {
+    "name": "Lucas Stranks",
+    "url": "https://lucastranks.com"
+  },
+  "license": "MIT",
+  "scripts": {
+    "bot:dev": "cd apps/bot && bun --watch src/index.ts",
+    "api:dev": "cd apps/api && bun --watch src/index.ts",
+    "lint": "bunx eslint . --fix",
+    "format": "prettier --write ."
+  },
+  "prettier": {
+    "semi": true,
+    "singleQuote": false,
+    "trailingComma": "none",
+    "arrowParens": "avoid",
+    "endOfLine": "lf",
+    "bracketSpacing": true,
+    "bracketSameLine": false,
+    "printWidth": 100
+  },
+  "lint-staged": {
+    "**/*.{ts,mjs,json}": [
+      "bunx eslint --fix",
+      "bunx prettier --write --ignore-unknown"
+    ]
+  },
+  "dependencies": {
+    "consola": "^3.4.2",
+    "dotenv": "^17.4.0",
+    "zod": "^4.3.6"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "@commitlint/cli": "^20.5.0",
+    "@commitlint/config-conventional": "^20.5.0",
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.2.0",
+    "husky": "^9.1.7",
+    "prettier": "^3.4.2",
+    "typescript-eslint": "^8.58.0"
+  },
+  "peerDependencies": {
+    "typescript": "^5"
+  }
+}

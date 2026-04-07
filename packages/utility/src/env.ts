@@ -1,0 +1,32 @@
+// Resources
+import { z } from "zod";
+import { createEnv } from "@t3-oss/env-core";
+import { config } from "dotenv";
+import path from "path";
+
+load("../../.env");
+
+/* Environment variables within the application. */
+export const env = createEnv({
+  server: {
+    /* Discord Application */
+    BOT_TOKEN: z.string(),
+    /* Internal Options */
+    DEVELOPMENT_GUILDS: z.string().regex(/^\d+(,\d+)*$/, { error: "Invalid list format." }),
+    BOT_OWNERS: z.string(),
+    NODE_ENV: z.enum(["production", "development"]),
+    /* Bot Settings */
+    SUPPORT_URL: z.url(),
+    /* API Settings */
+    API_PORT: z.coerce.number()
+  },
+  runtimeEnv: process.env,
+  emptyStringAsUndefined: true
+});
+
+export function load(location: string) {
+  config({
+    quiet: true,
+    path: path.resolve(process.cwd(), location)
+  });
+}

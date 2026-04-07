@@ -1,0 +1,17 @@
+{
+  "name": "@bot/utility",
+  "type": "module",
+  "dependencies": {
+    "@t3-oss/env-core": "^0.13.11"
+  },
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    },
+    "./env": {
+      "types": "./src/env.ts",
+      "default": "./src/env.ts"
+    }
+  }
+}
