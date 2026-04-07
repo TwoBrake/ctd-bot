@@ -1,6 +1,7 @@
 {
   "name": "@bot/bot",
   "type": "module",
+  "main": "src/index.ts",
   "dependencies": {
     "@bot/utility": "workspace:*",
     "discord.js": "^14.17.3",
