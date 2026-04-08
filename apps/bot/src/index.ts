@@ -47,5 +47,13 @@ async function main() {
   }
 }
 
+/* Modify precondition types for the framework. */
+declare module "@sapphire/framework" {
+  interface Preconditions {
+    OwnerOnly: never;
+    Verified: never;
+  }
+}
+
 /* Invoke the main program. */
 void main();

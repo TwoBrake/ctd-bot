@@ -12,10 +12,3 @@ export class OwnerOnly extends Precondition {
       : this.error({ message: "This command is only available to bot owners." });
   }
 }
-
-/* Modify precondition types for the framework. */
-declare module "@sapphire/framework" {
-  interface Preconditions {
-    OwnerOnly: never;
-  }
-}
