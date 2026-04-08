@@ -2,6 +2,7 @@
   "name": "@bot/utility",
   "type": "module",
   "dependencies": {
+    "@bot/database": "workspace:*",
     "@t3-oss/env-core": "^0.13.11",
     "@relatiohq/opencloud": "^1.10.2"
   },

@@ -27,5 +27,8 @@ export const db = drizzle({
   schema
 });
 
+/* Export ORM Utilities */
+export * from "drizzle-orm";
+
 /* Export Database Structure */
 export * from "./structure";

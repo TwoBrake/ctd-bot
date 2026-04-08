@@ -19,3 +19,19 @@ export interface Universe {
   created: string;
   updated: string;
 }
+
+export interface OAuthResult {
+  access_token: string;
+  refresh_token: string;
+  token_type: string;
+  expires_in: number;
+  scope: string;
+}
+
+export interface OAuthParameters extends Record<string, string> {
+  client_id: string;
+  response_type: string;
+  redirect_uri: string;
+  scope: string;
+  state: string;
+}

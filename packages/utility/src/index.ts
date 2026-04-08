@@ -1,6 +1,8 @@
 // Resources
 import { OpenCloud } from "@relatiohq/opencloud";
 import { env } from "./env";
+import type { Nullable } from "./types";
+import { db, member, eq } from "@bot/database";
 
 /* The client instance for interacting with the Roblox API. */
 export const roblox = new OpenCloud({
@@ -14,6 +16,11 @@ export function placeholder(str: string, placeholders: Record<string, string>): 
   }
 
   return str;
+}
+
+/* Fetches the linked profile to the Discord account, will return 'null' if profile is not linked. */
+export async function getProfile(discordId: string): Promise<Nullable<typeof member.$inferSelect>> {
+  return (await db.select().from(member).where(eq(member.discordId, discordId)))[0] ?? null;
 }
 
 /* Export Types */

@@ -59,6 +59,7 @@
     "packages/utility": {
       "name": "@bot/utility",
       "dependencies": {
+        "@bot/database": "workspace:*",
         "@relatiohq/opencloud": "^1.10.2",
         "@t3-oss/env-core": "^0.13.11",
       },
