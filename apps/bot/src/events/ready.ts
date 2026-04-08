@@ -97,7 +97,7 @@ export class ClientReady extends Listener<typeof Events.ClientReady> {
           new ButtonBuilder({
             label: "Join Game",
             style: ButtonStyle.Link,
-            url: `https://roblox.com/experiences/${env.ROBLOX_EXPERIENCE_ID}`
+            url: `https://roblox.com/games/${env.ROBLOX_EXPERIENCE_ID}`
           })
         ]
       });
