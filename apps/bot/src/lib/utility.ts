@@ -13,29 +13,16 @@ export const watermark = () =>
 
 type Result<T> = DatastoreEntry<"Drops", T>;
 
+/* Loads the current banner information from the game's database. */
 export async function fetchBanner(): Promise<{
   skins: SkinDrop[];
   unitsCheap: UnitDrop[];
   unitsExpensive: UnitDrop[];
 } | null> {
-  const base = `https://apis.roblox.com/cloud/v2/universes/${env.ROBLOX_UNIVERSE_ID}/data-stores`;
-
   try {
-    const skins = await (
-      await ky.get<Result<SkinDrop>>(`${base}/Summons/entries/Skins`, {
-        headers: { "x-api-key": env.ROBLOX_API_KEY }
-      })
-    ).json();
-    const units1 = await (
-      await ky.get<Result<UnitDrop>>(`${base}/Summons/entries/Units1`, {
-        headers: { "x-api-key": env.ROBLOX_API_KEY }
-      })
-    ).json();
-    const units2 = await (
-      await ky.get<Result<UnitDrop>>(`${base}/Summons/entries/Units2`, {
-        headers: { "x-api-key": env.ROBLOX_API_KEY }
-      })
-    ).json();
+    const skins = await call<SkinDrop>("Summons/entries/Skins");
+    const units1 = await call<UnitDrop>("Summons/entries/Units1");
+    const units2 = await call<UnitDrop>("Summons/entries/Units2");
 
     return {
       skins: skins.value.Drops,
@@ -44,5 +31,15 @@ export async function fetchBanner(): Promise<{
     };
   } catch {
     return null;
+  }
+
+  /* Helper function for fetching datastore entries from the game. */
+  async function call<T>(path: string): Promise<Result<T>> {
+    return await (
+      await ky.get<Result<T>>(
+        `https://apis.roblox.com/cloud/v2/universes/${env.ROBLOX_UNIVERSE_ID}/data-stores/${path}`,
+        { headers: { "x-api-key": env.ROBLOX_API_KEY } }
+      )
+    ).json();
   }
 }

@@ -1,7 +1,10 @@
 // Resources
 import { Events, Listener } from "@sapphire/framework";
 import {
+  ActionRowBuilder,
   ActivityType,
+  ButtonBuilder,
+  ButtonStyle,
   ComponentType,
   ContainerBuilder,
   MessageFlags,
@@ -12,6 +15,8 @@ import consola from "consola";
 import { ApplyOptions } from "@sapphire/decorators";
 import { Cron } from "croner";
 import { fetchBanner, watermark } from "@/lib/utility";
+import { env } from "@bot/utility/env";
+import { placeholder } from "@bot/utility";
 
 /* The logic for handling the bot's startup sequence. */
 @ApplyOptions<Listener.Options>({
@@ -27,14 +32,18 @@ export class ClientReady extends Listener<typeof Events.ClientReady> {
     /* Set the bot's activity. */
     this.container.client.user?.setActivity({
       type: ActivityType.Custom,
-      name: "200 Roentgen?"
+      name: placeholder(env.BOT_STATUS, {
+        player_count: "2"
+      })
     });
 
     /* Start cron job to refresh banner every hour. (temp 15 seconds) */
     new Cron("*/15 * * * * *", async () => {
+      /* Fetch & Validate Banner */
       const banner = await fetchBanner();
       if (banner === null) return;
 
+      /* Construct container with current banner information. */
       const container = new ContainerBuilder({
         accent_color: 0x4287f5,
         components: [
@@ -57,23 +66,52 @@ export class ClientReady extends Listener<typeof Events.ClientReady> {
           },
           {
             type: ComponentType.TextDisplay,
-            content: banner.skins
-              .map(skin => `**${skin.Unit}** — ${"`"}${skin.Skin}${"`"}`)
+            content: banner.skins.map(skin => this.format(skin.Unit, skin.Skin)).join("\n")
+          },
+          {
+            type: ComponentType.TextDisplay,
+            content: "### `CHEAP UNITS`"
+          },
+          {
+            type: ComponentType.TextDisplay,
+            content: Object.entries(banner.unitsCheap)
+              .map(([rarity, name]) => this.format(String(name), rarity))
+              .join("\n")
+          },
+          {
+            type: ComponentType.TextDisplay,
+            content: "### `EXPENSIVE UNITS`"
+          },
+          {
+            type: ComponentType.TextDisplay,
+            content: Object.entries(banner.unitsExpensive)
+              .map(([rarity, name]) => this.format(String(name), rarity))
               .join("\n")
           },
           watermark()
         ]
       });
 
-      const channel = this.container.client.channels.cache.get(
-        "1489889642781212684"
-      ) as TextChannel;
-      channel.send({
-        components: [container],
-        flags: [MessageFlags.IsComponentsV2]
+      /* Construct action row with button interactions. */
+      const row = new ActionRowBuilder<ButtonBuilder>({
+        components: [
+          new ButtonBuilder({
+            label: "Join Game",
+            style: ButtonStyle.Link,
+            url: `https://roblox.com/experiences/${env.ROBLOX_EXPERIENCE_ID}`
+          })
+        ]
       });
 
-      console.log(banner);
+      /* Fetch the channel based on the configuration from the bot's cache. */
+      const channel = this.container.client.channels.cache.get(env.BANNER_CHANNEL);
+      if (!(channel instanceof TextChannel)) return;
+
+      /* Send the container to the designated channel. */
+      channel.send({
+        components: [container, row],
+        flags: [MessageFlags.IsComponentsV2]
+      });
     });
 
     /* Inform console of connected bot account. */
@@ -85,5 +123,9 @@ export class ClientReady extends Listener<typeof Events.ClientReady> {
         "Successfully connected to Discord API, but failed to retrieve bot application information."
       );
     }
+  }
+
+  private format(first: string, second: string): string {
+    return `**${first}** — ${"`"}${second}${"`"}`;
   }
 }

@@ -14,13 +14,16 @@ export const env = createEnv({
     /* Roblox Application */
     ROBLOX_API_KEY: z.string(),
     ROBLOX_UNIVERSE_ID: z.coerce.number(),
+    ROBLOX_EXPERIENCE_ID: z.coerce.number(),
     /* Internal Options */
     DEVELOPMENT_GUILDS: z.string().regex(/^\d+(,\d+)*$/, { error: "Invalid list format." }),
-    BOT_OWNERS: z.string(),
     NODE_ENV: z.enum(["production", "development"]),
     /* Bot Settings */
+    BOT_OWNERS: z.string(),
+    BOT_STATUS: z.string(),
     NEW_MEMBER_WELCOME_ENABLED: z.coerce.boolean(),
     NEW_MEMBER_WELCOME_MESSAGE: z.string(),
+    BANNER_CHANNEL: z.string(),
     SUPPORT_URL: z.url(),
     /* API Settings */
     API_PORT: z.coerce.number()

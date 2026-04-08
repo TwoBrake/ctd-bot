@@ -9,10 +9,8 @@ export const roblox = new OpenCloud({
 
 /* Applies placeholders to the given string. */
 export function placeholder(str: string, placeholders: Record<string, string>): string {
-  const templates = Object.keys(placeholders);
-
-  for (const template in templates) {
-    str = str.replace(`%${template}%`, placeholders[template] ?? "");
+  for (const template of Object.keys(placeholders)) {
+    str = str.replaceAll(`%${template}%`, placeholders[template] ?? "");
   }
 
   return str;
