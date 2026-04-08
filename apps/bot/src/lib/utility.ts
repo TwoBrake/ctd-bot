@@ -1,6 +1,6 @@
 // Resources
 import { ComponentType, type APIComponentInContainer } from "discord.js";
-import type { DatastoreEntry, SkinDrop, UnitDrop } from "@bot/utility";
+import type { DatastoreEntry, SkinDrop, UnitDrop, Nullable } from "@bot/utility";
 import ky from "ky";
 import { env } from "@bot/utility/env";
 
@@ -14,11 +14,13 @@ export const watermark = () =>
 type Result<T> = DatastoreEntry<"Drops", T>;
 
 /* Loads the current banner information from the game's database. */
-export async function fetchBanner(): Promise<{
-  skins: SkinDrop[];
-  unitsCheap: UnitDrop[];
-  unitsExpensive: UnitDrop[];
-} | null> {
+export async function fetchBanner(): Promise<
+  Nullable<{
+    skins: SkinDrop[];
+    unitsCheap: UnitDrop[];
+    unitsExpensive: UnitDrop[];
+  }>
+> {
   try {
     const skins = await call<SkinDrop>("Summons/entries/Skins");
     const units1 = await call<UnitDrop>("Summons/entries/Units1");

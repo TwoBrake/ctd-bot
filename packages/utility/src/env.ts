@@ -9,6 +9,13 @@ load("../../.env");
 /* Environment variables within the application. */
 export const env = createEnv({
   server: {
+    /* Database Options */
+    DATABASE_HOST: z.string(),
+    DATABASE_NAME: z.string(),
+    DATABASE_USER: z.string(),
+    DATABASE_PASSWORD: z.string(),
+    DATABASE_PORT: z.coerce.number(),
+    DATABASE_SECURE: z.coerce.boolean().optional().default(true),
     /* Discord Application */
     BOT_TOKEN: z.string(),
     /* Roblox Application */
@@ -21,6 +28,7 @@ export const env = createEnv({
     /* Bot Settings */
     BOT_OWNERS: z.string(),
     BOT_STATUS: z.string(),
+    BOT_STATUS_UPDATE_INTERVAL: z.coerce.number(),
     NEW_MEMBER_WELCOME_ENABLED: z.coerce.boolean(),
     NEW_MEMBER_WELCOME_MESSAGE: z.string(),
     BANNER_CHANNEL: z.string(),

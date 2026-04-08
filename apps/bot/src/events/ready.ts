@@ -16,7 +16,8 @@ import { ApplyOptions } from "@sapphire/decorators";
 import { Cron } from "croner";
 import { fetchBanner, watermark } from "@/lib/utility";
 import { env } from "@bot/utility/env";
-import { placeholder } from "@bot/utility";
+import { placeholder, type Universe } from "@bot/utility";
+import ky from "ky";
 
 /* The logic for handling the bot's startup sequence. */
 @ApplyOptions<Listener.Options>({
@@ -30,12 +31,10 @@ export class ClientReady extends Listener<typeof Events.ClientReady> {
     this.container.client.id ??= this.container.client.user?.id ?? null;
 
     /* Set the bot's activity. */
-    this.container.client.user?.setActivity({
-      type: ActivityType.Custom,
-      name: placeholder(env.BOT_STATUS, {
-        player_count: "2"
-      })
-    });
+    void this.updateStatus();
+    setInterval(this.updateStatus, env.BOT_STATUS_UPDATE_INTERVAL * 1000);
+
+    /* */
 
     /* Start cron job to refresh banner every hour. (temp 15 seconds) */
     new Cron("*/15 * * * * *", async () => {
@@ -125,6 +124,28 @@ export class ClientReady extends Listener<typeof Events.ClientReady> {
     }
   }
 
+  /* Updates the bot's status to the configured value. */
+  private async updateStatus() {
+    /* Fetch information from game to provide to placeholder function. */
+    const game = (
+      await (
+        await ky.get<{ data: Universe[] }>(
+          `https://games.roblox.com/v1/games?universeIds=${env.ROBLOX_UNIVERSE_ID}`
+        )
+      ).json()
+    ).data[0];
+    if (!game) return;
+
+    /* Set the bot's activity to the configured value. */
+    this.container.client.user?.setActivity({
+      type: ActivityType.Custom,
+      name: placeholder(env.BOT_STATUS, {
+        player_count: game.playing
+      })
+    });
+  }
+
+  /* A helper function for formatting entries in the banner container. */
   private format(first: string, second: string): string {
     return `**${first}** — ${"`"}${second}${"`"}`;
   }
