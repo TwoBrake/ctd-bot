@@ -5,14 +5,7 @@ import { Pool } from "pg";
 import * as schema from "./structure";
 
 /* Get database options from environment configuration. */
-const {
-  DATABASE_HOST,
-  DATABASE_NAME,
-  DATABASE_USER,
-  DATABASE_PASSWORD,
-  DATABASE_PORT,
-  DATABASE_SECURE
-} = env;
+const { DATABASE_HOST, DATABASE_NAME, DATABASE_USER, DATABASE_PASSWORD, DATABASE_PORT } = env;
 
 /* Initialize Database */
 export const db = drizzle({
@@ -22,7 +15,7 @@ export const db = drizzle({
     user: DATABASE_USER,
     password: DATABASE_PASSWORD,
     port: DATABASE_PORT,
-    ssl: DATABASE_SECURE
+    ssl: false
   }),
   schema
 });

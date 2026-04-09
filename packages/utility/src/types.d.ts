@@ -35,3 +35,11 @@ export interface OAuthParameters extends Record<string, string> {
   scope: string;
   state: string;
 }
+
+export interface RobloxProfile {
+  sub: string;
+  name: string;
+  preferred_username: string;
+  picture: string;
+  created_at: string;
+}

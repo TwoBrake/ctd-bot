@@ -3,6 +3,7 @@
   "type": "module",
   "dependencies": {
     "@bot/utility": "workspace:*",
+    "@bot/database": "workspace:*",
     "@hono/node-server": "^1.19.13",
     "crypto": "^1.0.1",
     "hono": "^4.12.11",

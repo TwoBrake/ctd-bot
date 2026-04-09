@@ -1,10 +1,12 @@
 // Resources
 import { Hono } from "hono";
 import { env } from "@bot/utility/env";
-import { DiscordOAuth, RobloxOAuth, type OAuthResult } from "@bot/utility";
+import { DiscordOAuth, RobloxOAuth, getRobloxProfile } from "@bot/utility";
+import { db, member } from "@bot/database";
 import { randomUUID, type UUID } from "crypto";
 import { z } from "zod";
 import ky from "ky";
+import consola from "consola";
 
 interface MemoryStoreEntry {
   timestamp: number;
@@ -67,8 +69,14 @@ auth.get("/discord/callback", async ctx => {
       return ctx.text(result, 400);
     }
 
+    /* Validate Token */
+    const token = await discord.exchange(result.code);
+    if (!token) {
+      return ctx.text("Invalid token.", 400);
+    }
+
     /* Update store to prepare for Roblox stage & redirect to Roblox stage. */
-    store.set(result.state as UUID, { ...result.session, ...result.token });
+    store.set(result.state as UUID, { ...result.session, ...token });
     return ctx.redirect(roblox.getAuthorizationUrl(result.state, "profile openid"));
   } catch {
     return ctx.text("Invalid parameters.", 400);
@@ -79,7 +87,7 @@ auth.get("/discord/callback", async ctx => {
 auth.get("/roblox/callback", async ctx => {
   try {
     /* Fetch Required Parameters */
-    const result = await validateParameters(ctx.req.query());
+    const result = await validateParameters(ctx.req.query()); // TODO: fix this producing 'invalid or expired state' since we are using the roblox state now
     if (typeof result === "string") {
       return ctx.text(result, 400);
     }
@@ -102,8 +110,39 @@ auth.get("/roblox/callback", async ctx => {
       })
     ).json();
 
-    return ctx.text(discordProfile.username);
-  } catch {
+    /* Fetch & Validate Roblox Profile */
+    const robloxProfile = await getRobloxProfile(token.access_token);
+    if (!robloxProfile) {
+      return ctx.text("Failed to fetch Roblox profile.", 400);
+    }
+
+    /* Upsert Database Entry */
+    const dbResult = await db
+      .insert(member)
+      .values({
+        discordId: discordProfile.id,
+        robloxId: robloxProfile.sub,
+        refreshToken: token.refresh_token,
+        accessToken: token.access_token
+      })
+      .onConflictDoUpdate({
+        target: member.discordId,
+        set: {
+          robloxId: robloxProfile.sub,
+          refreshToken: token.refresh_token,
+          accessToken: token.access_token
+        }
+      });
+
+    /* If no rows were touched, tell the user something went wrong. */
+    if (dbResult.rowCount === 0) {
+      return ctx.text("Failed to update database.", 500);
+    }
+
+    /* Send the user to the Discord server on success. */
+    return ctx.redirect("");
+  } catch (e) {
+    consola.error(e);
     return ctx.text("Internal server error.", 500);
   }
 });
@@ -129,9 +168,7 @@ setInterval(
 /* Validates the code, state, and token. Returns a 'string' if an error was present with the reason. */
 async function validateParameters(
   query: Record<string, string>
-): Promise<
-  (z.infer<typeof STATE_AND_CODE> & { token: OAuthResult; session: MemoryStoreEntry }) | string
-> {
+): Promise<(z.infer<typeof STATE_AND_CODE> & { session: MemoryStoreEntry }) | string> {
   try {
     /* Fetch & Validate Parameters */
     const { state, code } = STATE_AND_CODE.parse(query);
@@ -142,16 +179,9 @@ async function validateParameters(
       return "Invalid or expired state.";
     }
 
-    /* Validate Token */
-    const token = await discord.exchange(code);
-    if (!token) {
-      return "Invalid token.";
-    }
-
     return {
       state,
       code,
-      token,
       session
     };
   } catch {

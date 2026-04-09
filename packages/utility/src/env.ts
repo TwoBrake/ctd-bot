@@ -15,11 +15,12 @@ export const env = createEnv({
     DATABASE_USER: z.string(),
     DATABASE_PASSWORD: z.string(),
     DATABASE_PORT: z.coerce.number(),
-    DATABASE_SECURE: z.coerce.boolean().optional().default(true),
+    DATABASE_SECURE: z.coerce.boolean(),
     /* Discord Application */
     DISCORD_BOT_TOKEN: z.string(),
     DISCORD_OAUTH_CLIENT_ID: z.string(),
     DISCORD_OAUTH_CLIENT_SECRET: z.string(),
+    DISCORD_SERVER_INVITE_URL: z.url(),
     /* Roblox Application */
     ROBLOX_API_KEY: z.string(),
     ROBLOX_UNIVERSE_ID: z.coerce.number(),
