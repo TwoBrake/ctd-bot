@@ -46,7 +46,7 @@ const roblox = new RobloxOAuth(
 );
 
 /* Redirect root to Discord stage. */
-auth.get("/", ctx => ctx.redirect("/discord"));
+auth.get("/", ctx => ctx.redirect("/auth/discord"));
 
 /* Discord Verification Process */
 auth.get("/discord", ctx => {

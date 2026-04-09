@@ -39,7 +39,7 @@ client.stores.get("preconditions").registerPath(path.join(import.meta.dirname, "
 /* Attempts to login to the bot account. */
 async function main() {
   try {
-    await client.login(env.BOT_TOKEN);
+    await client.login(env.DISCORD_BOT_TOKEN);
   } catch (error) {
     client.logger.fatal(error);
     await client.destroy();

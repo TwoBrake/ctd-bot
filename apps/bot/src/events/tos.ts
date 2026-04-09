@@ -12,6 +12,7 @@ import {
   ButtonBuilder,
   ButtonStyle
 } from "discord.js";
+import { env } from "@bot/utility/env";
 
 /* The logic for handling the interaction of the terms agreement form. */
 @ApplyOptions<Listener.Options>({
@@ -28,7 +29,7 @@ export class TermsAction extends Listener<typeof Events.InteractionCreate> {
     if (actionType === "AGREE") {
       /* Construct Verification Container */
       const container = new ContainerBuilder({
-        accent_color: 0x008000,
+        accent_color: 0x5cb85c,
         components: [
           {
             type: ComponentType.TextDisplay,
@@ -53,7 +54,7 @@ export class TermsAction extends Listener<typeof Events.InteractionCreate> {
           new ButtonBuilder({
             label: "Continue",
             style: ButtonStyle.Link,
-            url: "https://test.com"
+            url: `${env.API_BASE_URL}/auth`
           })
         ]
       });
