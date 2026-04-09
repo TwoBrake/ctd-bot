@@ -45,3 +45,8 @@ export async function fetchBanner(): Promise<
     ).json();
   }
 }
+
+/* Updates the given member profile with the latest database information. */
+// export async function updateProfile(target: GuildMember): Promise<boolean> {
+//   return true;
+// }

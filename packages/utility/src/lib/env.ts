@@ -40,6 +40,8 @@ export const env = createEnv({
     NEW_MEMBER_WELCOME_MESSAGE: z.string(),
     BANNER_CHANNEL: z.string(),
     SUPPORT_URL: z.url(),
+    MEMBER_VERIFIED_ROLE: z.string(),
+    MEMBER_VERIFIED_USERNAME: z.string(),
     /* API Settings */
     API_PORT: z.coerce.number(),
     API_BASE_URL: z.url(),

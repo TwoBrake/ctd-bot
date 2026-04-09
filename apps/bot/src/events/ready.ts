@@ -53,6 +53,7 @@ export class ClientReady extends Listener<typeof Events.ClientReady> {
 
         /* Construct Success Container */
         const container = new ContainerBuilder({
+          accent_color: method === "verified" ? 0x5cb85c : 0xffbf00,
           components: [
             {
               type: ComponentType.TextDisplay,
@@ -64,14 +65,26 @@ export class ClientReady extends Listener<typeof Events.ClientReady> {
             },
             {
               type: ComponentType.TextDisplay,
-              content: profile.name
-            }
+              content: `Your current Discord account has been successfully linked to the Roblox account **${profile.name}**.`
+            },
+            watermark()
+          ]
+        });
+
+        /* Construct Interaction Row */
+        const row = new ActionRowBuilder<ButtonBuilder>({
+          components: [
+            new ButtonBuilder({
+              label: "View Profile",
+              style: ButtonStyle.Link,
+              url: `https://roblox.com/users/${profile.id}`
+            })
           ]
         });
 
         /* Send verification message to user. */
         await member.send({
-          components: [container],
+          components: [container, row],
           flags: [MessageFlags.IsComponentsV2]
         });
       }
