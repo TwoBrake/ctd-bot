@@ -6,7 +6,6 @@ import { db, member } from "@bot/database";
 import { randomUUID, type UUID } from "crypto";
 import { z } from "zod";
 import ky from "ky";
-import consola from "consola";
 
 interface MemoryStoreEntry {
   timestamp: number;
@@ -32,7 +31,8 @@ const {
   ROBLOX_OAUTH_CLIENT_ID,
   ROBLOX_OAUTH_CLIENT_SECRET,
   API_BASE_URL,
-  API_MEMORY_CLEANUP_INTERVAL
+  API_MEMORY_CLEANUP_INTERVAL,
+  DISCORD_SERVER_INVITE_URL
 } = env;
 
 /* Initialize Authentication Clients */
@@ -140,9 +140,8 @@ auth.get("/roblox/callback", async ctx => {
     }
 
     /* Send the user to the Discord server on success. */
-    return ctx.redirect("");
-  } catch (e) {
-    consola.error(e);
+    return ctx.redirect(DISCORD_SERVER_INVITE_URL);
+  } catch {
     return ctx.text("Internal server error.", 500);
   }
 });

@@ -14,6 +14,8 @@
   "scripts": {
     "bot:dev": "cd apps/bot && bun --watch src/index.ts",
     "api:dev": "cd apps/api && bun --watch src/index.ts",
+    "db:studio": "cd packages/database && bun drizzle-kit studio",
+    "db:push": "cd packages/database && bun drizzle-kit push",
     "lint": "bunx eslint . --fix",
     "format": "prettier --write .",
     "prepare": "husky"
