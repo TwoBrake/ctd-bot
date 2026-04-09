@@ -23,5 +23,7 @@ export async function getProfile(discordId: string): Promise<Nullable<typeof mem
   return (await db.select().from(member).where(eq(member.discordId, discordId)))[0] ?? null;
 }
 
+export * from "./oauth";
+
 /* Export Types */
 export type * from "./types";

@@ -17,11 +17,15 @@ export const env = createEnv({
     DATABASE_PORT: z.coerce.number(),
     DATABASE_SECURE: z.coerce.boolean().optional().default(true),
     /* Discord Application */
-    BOT_TOKEN: z.string(),
+    DISCORD_BOT_TOKEN: z.string(),
+    DISCORD_OAUTH_CLIENT_ID: z.string(),
+    DISCORD_OAUTH_CLIENT_SECRET: z.string(),
     /* Roblox Application */
     ROBLOX_API_KEY: z.string(),
     ROBLOX_UNIVERSE_ID: z.coerce.number(),
     ROBLOX_EXPERIENCE_ID: z.coerce.number(),
+    ROBLOX_OAUTH_CLIENT_ID: z.string(),
+    ROBLOX_OAUTH_CLIENT_SECRET: z.string(),
     /* Internal Options */
     DEVELOPMENT_GUILDS: z.string().regex(/^\d+(,\d+)*$/, { error: "Invalid list format." }),
     NODE_ENV: z.enum(["production", "development"]),
@@ -34,7 +38,9 @@ export const env = createEnv({
     BANNER_CHANNEL: z.string(),
     SUPPORT_URL: z.url(),
     /* API Settings */
-    API_PORT: z.coerce.number()
+    API_PORT: z.coerce.number(),
+    API_BASE_URL: z.url(),
+    API_MEMORY_CLEANUP_INTERVAL: z.coerce.number() // Uses Minutes
   },
   runtimeEnv: process.env,
   emptyStringAsUndefined: true
