@@ -16,8 +16,9 @@ import { ApplyOptions } from "@sapphire/decorators";
 import { Cron } from "croner";
 import { fetchBanner, watermark } from "@/lib/utility";
 import { env } from "@bot/utility/env";
-import { placeholder, type Universe } from "@bot/utility";
+import { placeholder, roblox, type Universe, type VerificationSuccess } from "@bot/utility";
 import ky from "ky";
+import { redis } from "@bot/utility";
 
 /* The logic for handling the bot's startup sequence. */
 @ApplyOptions<Listener.Options>({
@@ -34,7 +35,47 @@ export class ClientReady extends Listener<typeof Events.ClientReady> {
     void this.updateStatus();
     setInterval(this.updateStatus, env.BOT_STATUS_UPDATE_INTERVAL * 1000);
 
-    /* */
+    /* Subscribe to verification successes. */
+    redis.subscribe("verify.success");
+
+    /* Listen for messages from the Redis server. */
+    redis.on("message", async (channel, message) => {
+      if (channel === "verify.success") {
+        /* Parse & assert type to message. */
+        const { id, method, profileId } = JSON.parse(message) as VerificationSuccess;
+
+        /* Attempt to retrieve member from cache. */
+        const member = this.container.client.users.cache.get(id);
+        if (!member) return;
+
+        /* Fetch Roblox Profile Information */
+        const profile = await roblox.users.get(profileId);
+
+        /* Construct Success Container */
+        const container = new ContainerBuilder({
+          components: [
+            {
+              type: ComponentType.TextDisplay,
+              content: method === "verified" ? "Successfully Verified" : "Profile Updated"
+            },
+            {
+              type: ComponentType.Separator,
+              spacing: SeparatorSpacingSize.Small
+            },
+            {
+              type: ComponentType.TextDisplay,
+              content: profile.name
+            }
+          ]
+        });
+
+        /* Send verification message to user. */
+        await member.send({
+          components: [container],
+          flags: [MessageFlags.IsComponentsV2]
+        });
+      }
+    });
 
     /* Start cron job to refresh banner every hour. (temp 15 seconds) */
     new Cron("*/15 * * * * *", async () => {

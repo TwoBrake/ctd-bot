@@ -16,6 +16,8 @@ export const env = createEnv({
     DATABASE_PASSWORD: z.string(),
     DATABASE_PORT: z.coerce.number(),
     DATABASE_SECURE: z.coerce.boolean(),
+    /* Redis */
+    REDIS_URL: z.url(),
     /* Discord Application */
     DISCORD_BOT_TOKEN: z.string(),
     DISCORD_OAUTH_CLIENT_ID: z.string(),

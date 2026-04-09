@@ -5,6 +5,7 @@
     "@bot/database": "workspace:*",
     "@relatiohq/opencloud": "^1.10.2",
     "@t3-oss/env-core": "^0.13.11",
+    "ioredis": "^5.10.1",
     "ky": "^2.0.0"
   },
   "exports": {
@@ -13,8 +14,8 @@
       "default": "./src/index.ts"
     },
     "./env": {
-      "types": "./src/env.ts",
-      "default": "./src/env.ts"
+      "types": "./src/lib/env.ts",
+      "default": "./src/lib/env.ts"
     }
   }
 }

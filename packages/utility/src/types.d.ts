@@ -43,3 +43,9 @@ export interface RobloxProfile {
   picture: string;
   created_at: string;
 }
+
+export interface VerificationSuccess {
+  id: string;
+  method: "verified" | "updated";
+  profileId: string;
+}

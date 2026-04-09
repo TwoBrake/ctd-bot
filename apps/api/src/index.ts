@@ -23,7 +23,9 @@ serve(
     port: env.API_PORT
   },
   data => {
-    consola.success(`API server successfully started at http://localhost:${data.port}.`);
+    consola.success(
+      `API server successfully started internally on port ${data.port} (${env.API_BASE_URL}).`
+    );
   }
 );
 

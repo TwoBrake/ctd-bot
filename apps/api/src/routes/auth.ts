@@ -2,10 +2,11 @@
 import { Hono } from "hono";
 import { env } from "@bot/utility/env";
 import { DiscordOAuth, RobloxOAuth, getRobloxProfile } from "@bot/utility";
-import { db, member } from "@bot/database";
+import { db, eq, member } from "@bot/database";
 import { randomUUID, type UUID } from "crypto";
 import { z } from "zod";
 import ky from "ky";
+import { redis, type VerificationSuccess } from "@bot/utility";
 
 interface MemoryStoreEntry {
   timestamp: number;
@@ -87,7 +88,7 @@ auth.get("/discord/callback", async ctx => {
 auth.get("/roblox/callback", async ctx => {
   try {
     /* Fetch Required Parameters */
-    const result = await validateParameters(ctx.req.query()); // TODO: fix this producing 'invalid or expired state' since we are using the roblox state now
+    const result = await validateParameters(ctx.req.query());
     if (typeof result === "string") {
       return ctx.text(result, 400);
     }
@@ -116,8 +117,13 @@ auth.get("/roblox/callback", async ctx => {
       return ctx.text("Failed to fetch Roblox profile.", 400);
     }
 
+    /* Fetch Previous Profile */
+    const oldProfile = (
+      await db.select().from(member).where(eq(member.discordId, discordProfile.id)).limit(1)
+    )[0];
+
     /* Upsert Database Entry */
-    const dbResult = await db
+    const { rowCount } = await db
       .insert(member)
       .values({
         discordId: discordProfile.id,
@@ -135,9 +141,19 @@ auth.get("/roblox/callback", async ctx => {
       });
 
     /* If no rows were touched, tell the user something went wrong. */
-    if (dbResult.rowCount === 0) {
+    if (rowCount === 0) {
       return ctx.text("Failed to update database.", 500);
     }
+
+    /* Inform Redis that the user was authenticated. */
+    redis.publish(
+      "verify.success",
+      JSON.stringify({
+        id: discordProfile.id,
+        method: oldProfile?.robloxId !== robloxProfile.sub ? "verified" : "updated",
+        profileId: robloxProfile.sub
+      } satisfies VerificationSuccess)
+    );
 
     /* Send the user to the Discord server on success. */
     return ctx.redirect(DISCORD_SERVER_INVITE_URL);

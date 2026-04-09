@@ -1,14 +1,18 @@
 // Resources
 import { OpenCloud } from "@relatiohq/opencloud";
-import { env } from "./env";
+import { env } from "./lib/env";
 import type { Nullable, RobloxProfile } from "./types";
 import { db, member, eq } from "@bot/database";
 import ky from "ky";
+import Redis from "ioredis";
 
 /* The client instance for interacting with the Roblox API. */
 export const roblox = new OpenCloud({
   apiKey: env.ROBLOX_API_KEY
 });
+
+/* The client for interacting with our Redis instance. */
+export const redis = new Redis(env.REDIS_URL);
 
 /* Applies placeholders to the given string. */
 export function placeholder(str: string, placeholders: Record<string, string>): string {
@@ -36,7 +40,7 @@ export async function getRobloxProfile(accessToken: string): Promise<Nullable<Ro
   );
 }
 
-export * from "./oauth";
+export * from "./lib/oauth";
 
 /* Export Types */
 export type * from "./types";

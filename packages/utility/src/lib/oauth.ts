@@ -1,5 +1,5 @@
 // Resources
-import type { OAuthResult, OAuthParameters, Nullable } from "./types";
+import type { OAuthResult, OAuthParameters, Nullable } from "../types";
 
 /* A helper class for handling OAuth states. */
 class OAuth {
