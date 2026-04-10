@@ -1,8 +1,12 @@
+// Resources
 import { Listener, type ContextMenuCommandSuccessPayload } from "@sapphire/framework";
+import consola from "consola";
 
-export class UserListener extends Listener {
+/* Triggers when a context menu command passes all conditions. */
+export class ContextMenuAccepted extends Listener {
+  /* The execution of the listener. */
   public override run(payload: ContextMenuCommandSuccessPayload) {
-    console.log(`${payload.interaction.user.globalName} executed /${payload.command.name}`);
+    consola.info(`${payload.interaction.user.globalName} executed /${payload.command.name}`);
   }
 
   public override onLoad() {

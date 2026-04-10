@@ -121,6 +121,14 @@ auth.get("/roblox/callback", async ctx => {
       await db.select().from(member).where(eq(member.discordId, discordProfile.id)).limit(1)
     )[0];
 
+    /* If matching profile exists, delete the matching one and use the new profile instead. */
+    const matchingProfile = (
+      await db.select().from(member).where(eq(member.robloxId, robloxProfile.sub)).limit(1)
+    )[0];
+    if (matchingProfile && matchingProfile.discordId !== discordProfile.id) {
+      await db.delete(member).where(eq(member.robloxId, robloxProfile.sub));
+    }
+
     /* Upsert Database Entry */
     const { rowCount } = await db
       .insert(member)

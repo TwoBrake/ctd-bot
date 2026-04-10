@@ -6,16 +6,21 @@ import {
   ButtonBuilder,
   ButtonStyle,
   ComponentType,
-  ContainerBuilder,
   MessageFlags,
-  SeparatorSpacingSize,
   TextChannel
 } from "discord.js";
 import consola from "consola";
 import { ApplyOptions } from "@sapphire/decorators";
 import { Cron } from "croner";
-import { fetchBanner, watermark } from "@/lib/utility";
-import { placeholder, roblox, type Universe, type VerificationSuccess, env } from "@bot/utility";
+import { createContainer, fetchBanner } from "@/lib/utility";
+import {
+  placeholder,
+  roblox,
+  type Universe,
+  type VerificationSuccess,
+  env,
+  ContainerColor
+} from "@bot/utility";
 import ky from "ky";
 import { redis } from "@bot/utility";
 
@@ -51,22 +56,14 @@ export class ClientReady extends Listener<typeof Events.ClientReady> {
         const profile = await roblox.users.get(profileId);
 
         /* Construct Success Container */
-        const container = new ContainerBuilder({
-          accent_color: method === "verified" ? 0x5cb85c : 0xffbf00,
+        const container = createContainer({
+          title: method === "verified" ? "Successfully Verified" : "Profile Updated",
+          color: method === "verified" ? ContainerColor.Alert : ContainerColor.Primary,
           components: [
             {
               type: ComponentType.TextDisplay,
-              content: method === "verified" ? "Successfully Verified" : "Profile Updated"
-            },
-            {
-              type: ComponentType.Separator,
-              spacing: SeparatorSpacingSize.Small
-            },
-            {
-              type: ComponentType.TextDisplay,
               content: `Your current Discord account has been successfully linked to the Roblox account **${profile.name}**.`
-            },
-            watermark()
+            }
           ]
         });
 
@@ -96,17 +93,10 @@ export class ClientReady extends Listener<typeof Events.ClientReady> {
       if (banner === null) return;
 
       /* Construct container with current banner information. */
-      const container = new ContainerBuilder({
-        accent_color: 0x4287f5,
+      const container = createContainer({
+        title: "⭐ Hourly Banner",
+        color: ContainerColor.Primary,
         components: [
-          {
-            type: ComponentType.TextDisplay,
-            content: "## ⭐ Hourly Banner"
-          },
-          {
-            type: ComponentType.Separator,
-            spacing: SeparatorSpacingSize.Small
-          },
           {
             type: ComponentType.TextDisplay,
             content:
@@ -155,7 +145,7 @@ export class ClientReady extends Listener<typeof Events.ClientReady> {
                   Math.floor((1 - cost / origCost) * 100 + 0.5);
 
                 return this.format(
-                  entry.Id,
+                  entry.Name,
                   discount ? `$${entry.Cost} / ${discount}%` : `$${entry.Cost}`
                 );
               })
@@ -168,8 +158,7 @@ export class ClientReady extends Listener<typeof Events.ClientReady> {
           {
             type: ComponentType.TextDisplay,
             content: `The current boosted story level is ${"`"}${banner.booster.Zone} ${banner.booster.Level}${"`"}.`
-          },
-          watermark()
+          }
         ]
       });
 

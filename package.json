@@ -39,7 +39,8 @@
   "dependencies": {
     "consola": "^3.4.2",
     "dotenv": "^17.4.0",
-    "zod": "^4.3.6"
+    "zod": "^4.3.6",
+    "discord.js": "^14.17.3"
   },
   "devDependencies": {
     "@types/bun": "latest",

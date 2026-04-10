@@ -1,5 +1,6 @@
 // Resources
-import { watermark } from "@/lib/utility";
+import { createContainer } from "@/lib/utility";
+import { ContainerColor } from "@bot/utility";
 import { ApplyOptions } from "@sapphire/decorators";
 import {
   Listener,
@@ -8,7 +9,7 @@ import {
   type ChatInputCommandDeniedPayload
 } from "@sapphire/framework";
 import consola from "consola";
-import { ComponentType, ContainerBuilder, MessageFlags, SeparatorSpacingSize } from "discord.js";
+import { ComponentType, MessageFlags } from "discord.js";
 
 /* Trigger when a command is denied by a precondition. */
 @ApplyOptions<Listener.Options>({
@@ -26,22 +27,14 @@ export class CommandDenied extends Listener<typeof Events.ChatInputCommandDenied
     );
 
     /* Construct error display component. */
-    const response = new ContainerBuilder({
-      accent_color: 0xff0000,
+    const response = createContainer({
+      title: "Fatal Error",
+      color: ContainerColor.Danger,
       components: [
         {
           type: ComponentType.TextDisplay,
-          content: "## Fatal Error"
-        },
-        {
-          type: ComponentType.Separator,
-          spacing: SeparatorSpacingSize.Small
-        },
-        {
-          type: ComponentType.TextDisplay,
           content: message
-        },
-        watermark()
+        }
       ]
     });
 
@@ -60,30 +53,3 @@ export class CommandDenied extends Listener<typeof Events.ChatInputCommandDenied
     });
   }
 }
-
-// import type { ChatInputCommandDeniedPayload, Events } from "@sapphire/framework";
-// import { Listener, UserError } from "@sapphire/framework";
-
-// export class UserEvent extends Listener<typeof Events.ChatInputCommandDenied> {
-//   public override async run(
-//     { context, message: content }: UserError,
-//     { interaction }: ChatInputCommandDeniedPayload
-//   ) {
-//     // `context: { silent: true }` should make UserError silent:
-//     // Use cases for this are for example permissions error when running the `eval` command.
-//     if (Reflect.get(Object(context), "silent")) return;
-
-//     if (interaction.deferred || interaction.replied) {
-//       return interaction.editReply({
-//         content,
-//         allowedMentions: { users: [interaction.user.id], roles: [] }
-//       });
-//     }
-
-//     return interaction.reply({
-//       content,
-//       allowedMentions: { users: [interaction.user.id], roles: [] },
-//       ephemeral: true
-//     });
-//   }
-// }

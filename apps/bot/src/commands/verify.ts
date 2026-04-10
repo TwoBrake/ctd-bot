@@ -1,5 +1,5 @@
 // Resources
-import { watermark } from "@/lib/utility";
+import { createContainer } from "@/lib/utility";
 import { ApplyOptions } from "@sapphire/decorators";
 import { type ApplicationCommandRegistry, Command } from "@sapphire/framework";
 import {
@@ -7,17 +7,15 @@ import {
   ButtonBuilder,
   ButtonStyle,
   ComponentType,
-  ContainerBuilder,
   MessageFlags,
-  SeparatorSpacingSize,
   type ChatInputCommandInteraction
 } from "discord.js";
 
-// TODO: Set precondition 'Unverified' to make sure only unverified users can run the command.
 /* Allows the user to linked their Roblox account to the Discord account running the command. */
 @ApplyOptions<Command.Options>({
   name: "verify",
-  description: "Link your Roblox account with your Discord account securely."
+  description: "Link your Roblox account with your Discord account securely.",
+  preconditions: ["Unverified"]
 })
 export class Verify extends Command {
   /* Register the application command to Discord's API. */
@@ -30,16 +28,9 @@ export class Verify extends Command {
   /* The function that executed when the application is triggered by a user. */
   public override async chatInputRun(interaction: ChatInputCommandInteraction) {
     /* Construct the agreement container. */
-    const tos = new ContainerBuilder({
+    const tos = createContainer({
+      title: "Verification & Services Agreement",
       components: [
-        {
-          type: ComponentType.TextDisplay,
-          content: "## Verification & Services Agreement"
-        },
-        {
-          type: ComponentType.Separator,
-          spacing: SeparatorSpacingSize.Small
-        },
         {
           type: ComponentType.TextDisplay,
           content:
@@ -59,8 +50,7 @@ export class Verify extends Command {
           type: ComponentType.TextDisplay,
           content:
             "If you are not okay with any of the information above from being collected, please click 'Cancel' below to abort the verification process."
-        },
-        watermark()
+        }
       ]
     });
 

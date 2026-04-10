@@ -4,13 +4,11 @@ import { ApplyOptions } from "@sapphire/decorators";
 import {
   ButtonStyle,
   ComponentType,
-  ContainerBuilder,
   MessageFlags,
-  SeparatorSpacingSize,
   type APIComponentInContainer,
   type ChatInputCommandInteraction
 } from "discord.js";
-import { watermark } from "@/lib/utility";
+import { createContainer } from "@/lib/utility";
 import { env } from "@bot/utility";
 
 /* The command that displays helpful information about commands to the user. */
@@ -38,27 +36,17 @@ export class Help extends Command {
       }));
 
     /* Create container to send to user. */
-    const container = new ContainerBuilder({
+    const container = createContainer({
+      title: {
+        content: "Helpful Information",
+        accessory: {
+          type: ComponentType.Button,
+          label: "Get Help",
+          style: ButtonStyle.Link,
+          url: env.SUPPORT_URL
+        }
+      },
       components: [
-        {
-          type: ComponentType.Section,
-          components: [
-            {
-              type: ComponentType.TextDisplay,
-              content: "## Helpful Information"
-            }
-          ],
-          accessory: {
-            type: ComponentType.Button,
-            style: ButtonStyle.Link,
-            label: "Get Support",
-            url: env.SUPPORT_URL
-          }
-        },
-        {
-          type: ComponentType.Separator,
-          spacing: SeparatorSpacingSize.Small
-        },
         {
           type: ComponentType.TextDisplay,
           content:
@@ -76,8 +64,7 @@ export class Help extends Command {
             type: ComponentType.TextDisplay,
             content: `${reference} — ${cmd.description}`
           };
-        }) as APIComponentInContainer[]),
-        watermark()
+        }) as APIComponentInContainer[])
       ]
     });
 

@@ -48,3 +48,11 @@ export { env } from "./lib/env";
 
 /* Export Types */
 export type * from "./types";
+
+/* Export Enums */
+export enum ContainerColor {
+  Primary = 0x4287f5,
+  Success = 0x5cb85c,
+  Alert = 0xffbf00,
+  Danger = 0xff0000
+}

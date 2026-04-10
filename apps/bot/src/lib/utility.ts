@@ -1,5 +1,11 @@
 // Resources
-import { ComponentType, type APIComponentInContainer, type GuildMember } from "discord.js";
+import {
+  ComponentType,
+  ContainerBuilder,
+  User,
+  type APIComponentInContainer,
+  type GuildMember
+} from "discord.js";
 import {
   env,
   type DatastoreEntry,
@@ -9,7 +15,8 @@ import {
   placeholder,
   roblox,
   type MerchantEntry,
-  type BoosterEntry
+  type BoosterEntry,
+  type ContainerPayload
 } from "@bot/utility";
 import ky from "ky";
 import { db, eq, member } from "@bot/database";
@@ -97,4 +104,41 @@ export async function updateProfile(target: GuildMember): Promise<boolean> {
 
     return false;
   }
+}
+
+export async function isVerified(target: User): Promise<boolean> {
+  return (await db.select().from(member).where(eq(member.discordId, target.id)).limit(1))[0]
+    ? true
+    : false;
+}
+
+export function createContainer({ title, color, components }: ContainerPayload): ContainerBuilder {
+  const header: ContainerPayload["components"][number] =
+    typeof title === "string"
+      ? {
+          type: ComponentType.TextDisplay,
+          content: `## ${title}`
+        }
+      : {
+          type: ComponentType.Section,
+          components: [
+            {
+              type: ComponentType.TextDisplay,
+              content: `## ${title.content}`
+            }
+          ],
+          accessory: title.accessory
+        };
+
+  return new ContainerBuilder({
+    accent_color: color,
+    components: [
+      header,
+      {
+        type: ComponentType.Separator
+      },
+      ...components,
+      watermark()
+    ]
+  });
 }

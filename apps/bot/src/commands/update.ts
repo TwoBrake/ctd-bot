@@ -4,10 +4,12 @@ import { ApplicationCommandRegistry, Command } from "@sapphire/framework";
 import {
   ApplicationCommandType,
   ChatInputCommandInteraction,
+  ComponentType,
   MessageFlags,
   User
 } from "discord.js";
-import { updateProfile } from "@/lib/utility";
+import { createContainer, updateProfile } from "@/lib/utility";
+import { ContainerColor } from "@bot/utility";
 
 /* A command that updates the Discord user with their linked Roblox account if possible. */
 @ApplyOptions<Command.Options>({
@@ -21,9 +23,7 @@ export class Update extends Command {
       builder
         .setName(this.name)
         .setDescription(this.description)
-        .addUserOption(option =>
-          option.setName("user").setDescription("The user to update.").setRequired(true)
-        )
+        .addUserOption(option => option.setName("user").setDescription("The user to update."))
     );
 
     registry.registerContextMenuCommand(builder =>
@@ -34,7 +34,24 @@ export class Update extends Command {
   /* The function that executed when the application is triggered by a user. */
   public override async chatInputRun(interaction: ChatInputCommandInteraction) {
     /* Fetch options from slash command. */
-    const target = interaction.options.getUser("user", true);
+    const target = interaction.options.getUser("user", false) ?? interaction.user;
+    if (target.id === interaction.guild?.ownerId) {
+      return await interaction.reply({
+        components: [
+          createContainer({
+            title: "Fatal Error",
+            color: ContainerColor.Danger,
+            components: [
+              {
+                type: ComponentType.TextDisplay,
+                content: `I am unable to perform the update functionality I normally can on <@${target.id}> since they are the guild owner. This is strictly a permission limitation.`
+              }
+            ]
+          })
+        ],
+        flags: [MessageFlags.Ephemeral, MessageFlags.IsComponentsV2]
+      });
+    }
 
     /* Run validation logic. */
     const error = this.validate(target);
@@ -42,12 +59,16 @@ export class Update extends Command {
       return await interaction.reply({ content: error, flags: [MessageFlags.Ephemeral] });
     }
 
-    // TODO: add this to config and do proper type checking
+    /* Fetch Base Guild */
     const guild = this.container.client.guilds.cache.get("1489889642093351134");
-    const member = guild?.members.cache.get(target.id);
-    console.log(member);
 
-    await updateProfile(member);
+    /* Fetch & Validate Guild Member */
+    const member = guild?.members.cache.get(target.id);
+    if (member) {
+      await updateProfile(member);
+    } else {
+      return await interaction.reply("no");
+    }
 
     /* If all succeeds, inform user. */
     return await interaction.reply("good");

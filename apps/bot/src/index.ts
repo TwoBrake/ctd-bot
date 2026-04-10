@@ -52,6 +52,7 @@ declare module "@sapphire/framework" {
   interface Preconditions {
     OwnerOnly: never;
     Verified: never;
+    Unverified: never;
   }
 }
 

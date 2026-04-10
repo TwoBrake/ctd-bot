@@ -1,18 +1,16 @@
 // Resources
-import { watermark } from "@/lib/utility";
+import { createContainer } from "@/lib/utility";
 import { ApplyOptions } from "@sapphire/decorators";
 import { Events, Listener } from "@sapphire/framework";
 import {
   type Interaction,
   type CacheType,
-  ContainerBuilder,
   ComponentType,
-  SeparatorSpacingSize,
   ActionRowBuilder,
   ButtonBuilder,
   ButtonStyle
 } from "discord.js";
-import { env } from "@bot/utility";
+import { ContainerColor, env } from "@bot/utility";
 
 /* The logic for handling the interaction of the terms agreement form. */
 @ApplyOptions<Listener.Options>({
@@ -28,23 +26,15 @@ export class TermsAction extends Listener<typeof Events.InteractionCreate> {
     /* Separate logic based on action type. */
     if (actionType === "AGREE") {
       /* Construct Verification Container */
-      const container = new ContainerBuilder({
-        accent_color: 0x5cb85c,
+      const container = createContainer({
+        title: "User Verification",
+        color: ContainerColor.Success,
         components: [
-          {
-            type: ComponentType.TextDisplay,
-            content: "## User Verification"
-          },
-          {
-            type: ComponentType.Separator,
-            spacing: SeparatorSpacingSize.Small
-          },
           {
             type: ComponentType.TextDisplay,
             content:
               "You are about to link your Roblox account to this account. If you already have a linked account, this will override the old one. Please click the button below to initiate the process."
-          },
-          watermark()
+          }
         ]
       });
 
@@ -67,23 +57,15 @@ export class TermsAction extends Listener<typeof Events.InteractionCreate> {
       /* Send cancellation message to user. */
       return await interaction.update({
         components: [
-          new ContainerBuilder({
-            accent_color: 0xff0000,
+          createContainer({
+            title: "Action Cancelled",
+            color: ContainerColor.Danger,
             components: [
-              {
-                type: ComponentType.TextDisplay,
-                content: "## Action Cancelled"
-              },
-              {
-                type: ComponentType.Separator,
-                spacing: SeparatorSpacingSize.Small
-              },
               {
                 type: ComponentType.TextDisplay,
                 content:
                   "The action was cancelled by the user, you can dismiss this message or ignore it."
-              },
-              watermark()
+              }
             ]
           })
         ]

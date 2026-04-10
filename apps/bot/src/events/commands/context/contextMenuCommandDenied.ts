@@ -1,13 +1,13 @@
 import type { ContextMenuCommandDeniedPayload, Events } from "@sapphire/framework";
 import { Listener, UserError } from "@sapphire/framework";
 
-export class UserEvent extends Listener<typeof Events.ContextMenuCommandDenied> {
+/* Triggers when a context menu command fails at least one condition. */
+export class ContextMenuDenied extends Listener<typeof Events.ContextMenuCommandDenied> {
+  /* The execution of the listener. */
   public override async run(
     { context, message: content }: UserError,
     { interaction }: ContextMenuCommandDeniedPayload
   ) {
-    // `context: { silent: true }` should make UserError silent:
-    // Use cases for this are for example permissions error when running the `eval` command.
     if (Reflect.get(Object(context), "silent")) return;
 
     if (interaction.deferred || interaction.replied) {

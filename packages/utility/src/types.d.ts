@@ -1,3 +1,6 @@
+// Resources
+import type { APIComponentInContainer, APISectionAccessoryComponent } from "discord.js";
+
 export interface DatastoreEntry<Key extends string, Value> {
   value: Record<Key, Value[]>;
 }
@@ -51,7 +54,7 @@ export interface VerificationSuccess {
 }
 
 export interface MerchantEntry {
-  Id: string;
+  Name: string;
   Cost: string;
   OriginalCost: string;
 }
@@ -59,4 +62,15 @@ export interface MerchantEntry {
 export interface BoosterEntry {
   Zone: string;
   Level: string;
+}
+
+export interface ContainerPayload {
+  title: string | ContainerTitleWithAccessory;
+  color?: ContainerColor;
+  components: APIComponentInContainer[];
+}
+
+export interface ContainerTitleWithAccessory {
+  content: string;
+  accessory: APISectionAccessoryComponent;
 }
