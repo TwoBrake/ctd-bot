@@ -140,6 +140,35 @@ export class ClientReady extends Listener<typeof Events.ClientReady> {
               .map(([rarity, name]) => this.format(String(name), rarity))
               .join("\n")
           },
+          {
+            type: ComponentType.TextDisplay,
+            content: "### `MERCHANT`"
+          },
+          {
+            type: ComponentType.TextDisplay,
+            content: banner.merchant
+              .map(entry => {
+                const cost = Number(entry.Cost);
+                const origCost = Number(entry.OriginalCost);
+                const discount =
+                  entry.Cost !== entry.OriginalCost &&
+                  Math.floor((1 - cost / origCost) * 100 + 0.5);
+
+                return this.format(
+                  entry.Id,
+                  discount ? `$${entry.Cost} / ${discount}%` : `$${entry.Cost}`
+                );
+              })
+              .join("\n")
+          },
+          {
+            type: ComponentType.TextDisplay,
+            content: "### `STORY LEVEL`"
+          },
+          {
+            type: ComponentType.TextDisplay,
+            content: `The current boosted story level is ${"`"}${banner.booster.Zone} ${banner.booster.Level}${"`"}.`
+          },
           watermark()
         ]
       });

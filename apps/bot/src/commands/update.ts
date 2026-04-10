@@ -7,6 +7,7 @@ import {
   MessageFlags,
   User
 } from "discord.js";
+import { updateProfile } from "@/lib/utility";
 
 /* A command that updates the Discord user with their linked Roblox account if possible. */
 @ApplyOptions<Command.Options>({
@@ -40,6 +41,13 @@ export class Update extends Command {
     if (error) {
       return await interaction.reply({ content: error, flags: [MessageFlags.Ephemeral] });
     }
+
+    // TODO: add this to config and do proper type checking
+    const guild = this.container.client.guilds.cache.get("1489889642093351134");
+    const member = guild?.members.cache.get(target.id);
+    console.log(member);
+
+    await updateProfile(member);
 
     /* If all succeeds, inform user. */
     return await interaction.reply("good");

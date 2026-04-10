@@ -38,6 +38,7 @@
     "apps/bot": {
       "name": "@bot/bot",
       "dependencies": {
+        "@bot/database": "workspace:*",
         "@bot/utility": "workspace:*",
         "@sapphire/decorators": "^6.1.1",
         "@sapphire/discord.js-utilities": "7.3.2",

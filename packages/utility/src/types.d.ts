@@ -49,3 +49,14 @@ export interface VerificationSuccess {
   method: "verified" | "updated";
   profileId: string;
 }
+
+export interface MerchantEntry {
+  Id: string;
+  Cost: string;
+  OriginalCost: string;
+}
+
+export interface BoosterEntry {
+  Zone: string;
+  Level: string;
+}
