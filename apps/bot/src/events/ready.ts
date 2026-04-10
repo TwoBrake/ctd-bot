@@ -57,12 +57,34 @@ export class ClientReady extends Listener<typeof Events.ClientReady> {
 
         /* Construct Success Container */
         const container = createContainer({
-          title: method === "verified" ? "Successfully Verified" : "Profile Updated",
-          color: method === "verified" ? ContainerColor.Alert : ContainerColor.Primary,
+          title: `${method === "verified" ? "Successfully Verified" : "Profile Updated"} (${profile.id})`,
+          color: method === "verified" ? ContainerColor.Success : ContainerColor.Alert,
           components: [
             {
-              type: ComponentType.TextDisplay,
-              content: `Your current Discord account has been successfully linked to the Roblox account **${profile.name}**.`
+              type: ComponentType.Section,
+              components: [
+                {
+                  type: ComponentType.TextDisplay,
+                  content: `Your current Discord account has been successfully linked to the Roblox account [**${profile.name}**](https://roblox.com/users/${profile.id}).`
+                },
+                {
+                  type: ComponentType.TextDisplay,
+                  content:
+                    "If anything seems wrong with the information above, don't hesitate to contact us with a screenshot of this message."
+                }
+              ],
+              accessory: {
+                type: ComponentType.Thumbnail,
+                media: {
+                  url: (
+                    await roblox.users.generateThumbnail(profileId, {
+                      size: 420,
+                      shape: "SQUARE",
+                      format: "PNG"
+                    })
+                  ).response.imageUri
+                }
+              }
             }
           ]
         });
@@ -74,6 +96,11 @@ export class ClientReady extends Listener<typeof Events.ClientReady> {
               label: "View Profile",
               style: ButtonStyle.Link,
               url: `https://roblox.com/users/${profile.id}`
+            }),
+            new ButtonBuilder({
+              label: "Unlink Account",
+              style: ButtonStyle.Danger,
+              custom_id: `UNLINK_PROFILE_${id}`
             })
           ]
         });

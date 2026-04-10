@@ -44,7 +44,7 @@ export async function getRobloxProfile(accessToken: string): Promise<Nullable<Ro
 export * from "./lib/oauth";
 
 /* Export Environment Variables */
-export { env } from "./lib/env";
+export * from "./lib/env";
 
 /* Export Types */
 export type * from "./types";
