@@ -24,6 +24,7 @@ export const env = createEnv({
     DISCORD_OAUTH_CLIENT_ID: z.string(),
     DISCORD_OAUTH_CLIENT_SECRET: z.string(),
     DISCORD_SERVER_INVITE_URL: z.url(),
+    DISCORD_PRIMARY_SERVER_ID: z.string(),
     /* Roblox Application */
     ROBLOX_API_KEY: z.string(),
     ROBLOX_UNIVERSE_ID: z.coerce.number(),

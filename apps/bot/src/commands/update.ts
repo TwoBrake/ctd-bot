@@ -9,7 +9,7 @@ import {
   User
 } from "discord.js";
 import { createContainer, updateProfile } from "@/lib/utility";
-import { ContainerColor } from "@bot/utility";
+import { ContainerColor, env } from "@bot/utility";
 
 /* A command that updates the Discord user with their linked Roblox account if possible. */
 @ApplyOptions<Command.Options>({
@@ -60,7 +60,7 @@ export class Update extends Command {
     }
 
     /* Fetch Base Guild */
-    const guild = this.container.client.guilds.cache.get("1489889642093351134");
+    const guild = this.container.client.guilds.cache.get(env.DISCORD_PRIMARY_SERVER_ID);
 
     /* Fetch & Validate Guild Member */
     const member = guild?.members.cache.get(target.id);
