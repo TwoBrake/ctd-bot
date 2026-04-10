@@ -12,7 +12,7 @@ import {
   ButtonBuilder,
   ButtonStyle
 } from "discord.js";
-import { env } from "@bot/utility/env";
+import { env } from "@bot/utility";
 
 /* The logic for handling the interaction of the terms agreement form. */
 @ApplyOptions<Listener.Options>({

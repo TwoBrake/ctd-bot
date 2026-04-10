@@ -11,7 +11,7 @@ import {
   type ChatInputCommandInteraction
 } from "discord.js";
 import { watermark } from "@/lib/utility";
-import { env } from "@bot/utility/env";
+import { env } from "@bot/utility";
 
 /* The command that displays helpful information about commands to the user. */
 @ApplyOptions<Command.Options>({

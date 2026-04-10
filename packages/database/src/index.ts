@@ -1,6 +1,6 @@
 // Resources
 import { drizzle } from "drizzle-orm/node-postgres";
-import { env } from "@bot/utility/env";
+import { env } from "@bot/utility";
 import { Pool } from "pg";
 import * as schema from "./structure";
 

@@ -4,6 +4,7 @@ import { createEnv } from "@t3-oss/env-core";
 import { config } from "dotenv";
 import path from "path";
 
+/* Load default environment variable location. */
 load("../../.env");
 
 /* Environment variables within the application. */
@@ -51,6 +52,7 @@ export const env = createEnv({
   emptyStringAsUndefined: true
 });
 
+/* A utility for loading environment variables from the specified path. */
 export function load(location: string) {
   config({
     quiet: true,

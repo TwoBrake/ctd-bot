@@ -15,8 +15,7 @@ import consola from "consola";
 import { ApplyOptions } from "@sapphire/decorators";
 import { Cron } from "croner";
 import { fetchBanner, watermark } from "@/lib/utility";
-import { env } from "@bot/utility/env";
-import { placeholder, roblox, type Universe, type VerificationSuccess } from "@bot/utility";
+import { placeholder, roblox, type Universe, type VerificationSuccess, env } from "@bot/utility";
 import ky from "ky";
 import { redis } from "@bot/utility";
 

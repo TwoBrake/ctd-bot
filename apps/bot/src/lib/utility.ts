@@ -1,8 +1,13 @@
 // Resources
 import { ComponentType, type APIComponentInContainer } from "discord.js";
-import type { DatastoreEntry, SkinDrop, UnitDrop, Nullable } from "@bot/utility";
+import {
+  env,
+  type DatastoreEntry,
+  type SkinDrop,
+  type UnitDrop,
+  type Nullable
+} from "@bot/utility";
 import ky from "ky";
-import { env } from "@bot/utility/env";
 
 /* The watermark footer that is displayed across all container's across the application. */
 export const watermark = () =>

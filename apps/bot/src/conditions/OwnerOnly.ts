@@ -1,7 +1,7 @@
 // Resources
 import { Precondition } from "@sapphire/framework";
 import type { ChatInputCommandInteraction } from "discord.js";
-import { env } from "@bot/utility/env";
+import { env } from "@bot/utility";
 
 /* Validates if the command executor is a bot owner or not. */
 export class OwnerOnly extends Precondition {

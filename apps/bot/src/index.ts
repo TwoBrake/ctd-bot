@@ -6,7 +6,7 @@ import {
   LogLevel
 } from "@sapphire/framework";
 import { GatewayIntentBits } from "discord.js";
-import { env } from "@bot/utility/env";
+import { env } from "@bot/utility";
 import path from "path";
 
 /* Make slash command override each other. */

@@ -2,8 +2,7 @@
 import { ApplyOptions } from "@sapphire/decorators";
 import { Events, Listener } from "@sapphire/framework";
 import type { GuildMember } from "discord.js";
-import { placeholder } from "@bot/utility";
-import { env } from "@bot/utility/env";
+import { placeholder, env } from "@bot/utility";
 
 /* Triggers when a new member is added to the server. */
 @ApplyOptions<Listener.Options>({

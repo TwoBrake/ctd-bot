@@ -1,7 +1,8 @@
 // Resources
 import { Hono } from "hono";
+import { logger } from "hono/logger";
 import { serve } from "@hono/node-server";
-import { env } from "@bot/utility/env";
+import { env } from "@bot/utility";
 
 // Routes
 import auth from "./routes/auth";
@@ -10,8 +11,12 @@ import consola from "consola";
 /* Create base router. */
 const app = new Hono();
 
-/* Allow GET at root route '/'. */
-app.get("/", ctx => ctx.text("hi"));
+/* Logging Middleware */
+app.use(
+  logger((message, ...rest) => {
+    consola.info(message, ...rest);
+  })
+);
 
 /* Set Sub-Routes */
 app.route("/auth", auth);
@@ -28,6 +33,3 @@ serve(
     );
   }
 );
-
-/* Do Final Exports */
-export { app };

@@ -12,10 +12,6 @@
     ".": {
       "types": "./src/index.ts",
       "default": "./src/index.ts"
-    },
-    "./env": {
-      "types": "./src/lib/env.ts",
-      "default": "./src/lib/env.ts"
     }
   }
 }

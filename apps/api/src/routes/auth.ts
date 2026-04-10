@@ -1,7 +1,6 @@
 // Resources
 import { Hono } from "hono";
-import { env } from "@bot/utility/env";
-import { DiscordOAuth, RobloxOAuth, getRobloxProfile } from "@bot/utility";
+import { DiscordOAuth, RobloxOAuth, getRobloxProfile, env } from "@bot/utility";
 import { db, eq, member } from "@bot/database";
 import { randomUUID, type UUID } from "crypto";
 import { z } from "zod";
