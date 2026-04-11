@@ -4,7 +4,8 @@ import {
   ContainerBuilder,
   User,
   type APIComponentInContainer,
-  type GuildMember
+  type GuildMember,
+  type TopLevelComponent
 } from "discord.js";
 import {
   env,
@@ -141,4 +142,30 @@ export function createContainer({ title, color, components }: ContainerPayload):
       watermark()
     ]
   });
+}
+
+/* Filters out any buttons that include any of the includes custom ID's provided in the query. */
+export function filterOutButtons(data: TopLevelComponent[], query: string[]): TopLevelComponent[] {
+  const filter = (components: TopLevelComponent[]) =>
+    components.flatMap(component => {
+      if (component.type === ComponentType.ActionRow) {
+        const filtered = component.components.filter(child => {
+          if (child.type !== ComponentType.Button) return true;
+          return !query.some(prefix => (child.customId ?? "").startsWith(prefix));
+        });
+
+        if (filtered.length === 0) return [];
+
+        return [
+          {
+            type: ComponentType.ActionRow,
+            components: filtered
+          } as TopLevelComponent
+        ];
+      }
+
+      return [component];
+    });
+
+  return filter(data);
 }

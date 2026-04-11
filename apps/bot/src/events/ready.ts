@@ -100,7 +100,7 @@ export class ClientReady extends Listener<typeof Events.ClientReady> {
             new ButtonBuilder({
               label: "Unlink Account",
               style: ButtonStyle.Danger,
-              custom_id: `UNLINK_PROFILE_${id}`
+              customId: `UNLINK_PROFILE_${id}`
             })
           ]
         });
